@@ -1,0 +1,44 @@
+:root{
+  --amethyst-950:#160A27;
+  --amethyst-900:#24103D;
+  --amethyst-800:#4B1E7A;
+  --amethyst-700:#7038A5;
+  --amethyst-500:#A56DE2;
+  --amethyst-300:#D6B6F5;
+  --amethyst-50:#F3E8FF;
+  --ink-900:#242537;
+  --ink-700:#3A3A55;
+  --ink-500:#6B6C86;
+  --ink-300:#A9AABF;
+  --periwinkle-600:#6F8CF0;
+  --periwinkle-500:#84A1FD;
+  --periwinkle-300:#A0BCFB;
+  --periwinkle-100:#DCE5FF;
+  --hippo-500:#8A86B9;
+  --hippo-300:#C7B2D3;
+  --hippo-rose:#D6939B;
+  --mist-0:#FFFFFF;
+  --mist-50:#F8F7FB;
+  --mist-100:#F0EEF6;
+  --mist-200:#E2DEED;
+  --mist-400:#A9A3BD;
+  --signal-success:#2E9E6B;
+  --signal-warning:#D9902B;
+  --signal-danger:#D64561;
+  --font-display:'Nunito',system-ui,sans-serif; --font-body:'Figtree',system-ui,sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --r-control:10px; --r-panel:18px; --r-stage:32px;
+  /* tinted shadows (amethyst, never grey) */
+  --shadow-1:0 1px 2px rgba(36,16,61,.06),0 2px 8px rgba(36,16,61,.05);
+  --shadow-2:0 4px 12px rgba(36,16,61,.08),0 16px 40px rgba(36,16,61,.10);
+  /* light theme (default): marketing site, dashboards */
+  --bg:var(--mist-50); --surface:var(--mist-0); --surface-2:var(--mist-100); --line:var(--mist-200);
+  --text:var(--ink-900); --text-muted:var(--ink-500); --brand:var(--amethyst-700); --brand-hover:var(--amethyst-800); --accent:var(--periwinkle-500); --on-brand:#fff;
+  --grain:url('../textures/grain.png');
+}
+/* dark theme: voice sessions, mock interview room, hero stages */
+[data-theme='dark']{
+  --bg:var(--amethyst-950); --surface:var(--amethyst-900); --surface-2:#2F1650; --line:#3E2262;
+  --text:var(--amethyst-50); --text-muted:var(--amethyst-300); --brand:var(--amethyst-500); --brand-hover:var(--amethyst-300); --accent:var(--periwinkle-300); --on-brand:var(--amethyst-950);
+}
+/* the one signature device: the smile arc as accent underline / progress */
+.smile-underline{background:url('../brand-devices/smile-arc.svg') no-repeat center bottom/100% 0.35em;padding-bottom:.4em}

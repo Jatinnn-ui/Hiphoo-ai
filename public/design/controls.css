@@ -1,0 +1,5 @@
+.theme-switch{width:42px;height:42px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:10px;background:transparent;color:inherit;padding:0;cursor:pointer;vertical-align:middle}
+.theme-switch:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.theme-switch:focus-visible{outline:3px solid #A56DE2;outline-offset:3px}
+.theme-switch svg{width:19px;height:19px;display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+html[data-theme="dark"] .theme-moon,html[data-theme="light"] .theme-sun{display:none}

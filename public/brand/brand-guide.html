@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hiphoo brand pack</title>
+<link rel="stylesheet" href="fonts/fonts.css"><link rel="stylesheet" href="tokens/tokens.css">
+<style>
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font-body)}
+main{max-width:1040px;margin:0 auto;padding:56px 24px 96px}
+h1,h2{font-family:var(--font-display);font-weight:900;letter-spacing:-.01em;margin:0}
+h1{font-size:44px}h2{font-size:26px;margin:64px 0 16px}
+p{max-width:64ch;color:var(--text-muted)}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.sw{flex:1 1 120px;min-width:120px;border-radius:var(--r-panel);overflow:hidden;box-shadow:var(--shadow-1);background:var(--surface)}
+.sw i{display:block;height:84px}.sw b{display:block;padding:10px 12px 0;font-weight:600}.sw code{display:block;padding:0 12px 10px;font:500 12px var(--font-mono);color:var(--text-muted)}
+.stage{border-radius:var(--r-stage);padding:40px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.dark{background:var(--amethyst-900)}.light{background:var(--surface);box-shadow:var(--shadow-1)}
+.stage img{max-height:120px}.poses img{height:150px}
+.dev{width:110px;height:110px;object-fit:contain}
+.rules{columns:2;column-gap:40px;color:var(--text-muted)}.rules li{margin-bottom:10px;break-inside:avoid}
+@media(max-width:700px){.rules{columns:1}h1{font-size:34px}}
+</style></head><body><main>
+<h1>Hiphoo brand pack</h1><p>Everything here is derived from your supplied logo, mascot sheet and Amethyst palette. Wordmark is a real vector trace of your logo, not a re-typed font.</p>
+<h2>Colour</h2><div class="row" id="pal"></div>
+<h2>Logo</h2><div class="stage light"><img src="logo/wordmark.svg" alt=""><img src="logo/emblem-transparent.png" alt=""></div>
+<div class="stage dark" style="margin-top:16px"><img src="logo/wordmark-white.svg" alt=""><img src="favicons/icon-192.png" alt="" style="border-radius:24px"></div>
+<h2>Brand devices</h2><div class="stage light"><img class="dev" src="brand-devices/h-button.svg" alt=""><img class="dev" src="brand-devices/blob-mask.svg" alt=""><img class="dev" src="brand-devices/waveform.svg" alt=""><img class="dev" src="brand-devices/smile-arc.svg" alt=""></div>
+<p>H-button is the record/voice control. Smile arc is the underline and progress mark. Blob frames product screenshots and avatars. Waveform shows live voice.</p>
+<h2>Mascot</h2><div class="stage dark poses"><img src="mascot/512/hippo-hero.png" alt=""><img src="mascot/512/hippo-neutral.png" alt=""><img src="mascot/512/hippo-thinking.png" alt=""><img src="mascot/512/hippo-happy.png" alt=""><img src="mascot/512/hippo-listening.png" alt=""><img src="mascot/512/hippo-explaining.png" alt=""><img src="mascot/512/hippo-avatar.png" alt=""></div><div class="stage light poses" style="margin-top:16px"><img src="mascot/512/hippo-thumbsup.png" alt=""><img src="mascot/512/hippo-oops.png" alt=""><img src="mascot/512/hippo-debug.png" alt=""><img src="mascot/512/hippo-wave.png" alt=""><img src="mascot/512/hippo-trophy.png" alt=""><img src="mascot/512/hippo-laptop.png" alt=""><img src="mascot/512/hippo-sleeping.png" alt=""><img src="mascot/512/hippo-clipboard.png" alt=""></div>
+<h2>Type</h2><div class="stage light" style="display:block"><div style="font:900 40px var(--font-display)">Nunito 900, headlines and brand moments</div><div style="font:600 20px var(--font-body);margin-top:8px">Figtree, interface and body text</div><div style="font:500 15px var(--font-mono);margin-top:8px">JetBrains Mono, code and numbers</div></div>
+<h2>Rules that keep it from looking generated</h2><ul class="rules">
+<li>Light theme is the default. Use dark Amethyst only for voice sessions and the interview room.</li>
+<li>Use flat tints from the scale. No full-page purple gradients or glow blobs.</li>
+<li>Primary buttons are Amethyst 700. Periwinkle is for graphics only, it fails contrast as text.</li>
+<li>Three radii only: 10, 18, 32. Pills are for the H-button and avatars.</li>
+<li>Shadows use the tinted tokens, never grey.</li>
+<li>Show the real product UI in the hero. Use the mascot in one or two moments, not on every section.</li>
+<li>Headlines are sentence case. No all-caps eyebrow above every heading.</li></ul>
+</main><script>
+const t={"Amethyst 950":"amethyst-950","Amethyst 900":"amethyst-900","Amethyst 800":"amethyst-800","Amethyst 700":"amethyst-700","Amethyst 500":"amethyst-500","Amethyst 300":"amethyst-300","Amethyst 50":"amethyst-50","Ink 900":"ink-900","Periwinkle 500":"periwinkle-500","Periwinkle 300":"periwinkle-300","Hippo 500":"hippo-500","Ear rose":"hippo-rose"};
+const cs=getComputedStyle(document.documentElement);
+document.getElementById('pal').innerHTML=Object.entries(t).map(([n,v])=>{const h=cs.getPropertyValue('--'+v).trim();return `<div class="sw"><i style="background:${h}"></i><b>${n}</b><code>${h}</code></div>`}).join('');
+</script></body></html>
