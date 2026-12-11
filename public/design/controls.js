@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const requested = new URLSearchParams(location.search).get('theme')
   const theme = requested === 'dark' || requested === 'light'
     ? requested
-    : localStorage.getItem('hiphoo-theme') || 'light'
+    : localStorage.getItem('hiphoo-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   document.documentElement.dataset.theme = theme
   const script = document.querySelector('script[data-dc-script]')
   if (script) {

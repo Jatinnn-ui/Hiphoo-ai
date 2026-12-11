@@ -2,16 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Hiphoo landing page</title>
+<title>Hiphoo | Think. Code. Understand.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/brand/favicons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/brand/favicons/site.webmanifest">
-<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<link rel="stylesheet" href="/brand/fonts/fonts.css">
 <link rel="stylesheet" href="/design/controls.css">
 <script src="/design/controls.js"></script>
 <script src="./vendor/open-from-disk.js" data-key="5b6de78f-b968-434c-aeff-6dc9e85e99fb" data-page="Landing.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
 <script src="./vendor/react.js"></script>
 <script src="./vendor/react-dom.js"></script>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="/brand/tokens/tokens.css"><link rel="stylesheet" href="./upgrade.css"><script type="module" src="/landing-upgrade.js"></script>
 <script defer src="./space.js"></script>
 <style>
 .scroll-reveal-text { display: block; }
@@ -27,8 +29,6 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Nunito:wght@800;900&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 a{text-decoration:none;color:inherit}
@@ -194,7 +194,7 @@ a{text-decoration:none;color:inherit}
 
 <header class="wrap site-nav" style="height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px">
 <a href="#top" aria-label="Hiphoo home"><img src="{{t.wordmark}}" alt="Hiphoo" style="height:32px;width:auto;display:block"></a>
-<nav aria-label="Main" style="display:flex;gap:32px;font-size:15px;font-weight:500;flex-wrap:wrap">
+<button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">Menu</button><nav id="main-nav" aria-label="Main" style="display:flex;gap:32px;font-size:15px;font-weight:500;flex-wrap:wrap">
 <a class="link" href="#method">Method</a><a class="link" href="#hippo">Hippo</a><a class="link" href="#languages">Languages</a><a class="link" href="#proof">Proof of learning</a>
 </nav>
 <div class="site-nav-actions" style="display:flex;align-items:center;gap:20px">
@@ -204,7 +204,7 @@ a{text-decoration:none;color:inherit}
 </div>
 </header>
 
-<section id="top" class="wrap hero">
+<main><section id="top" class="wrap hero">
 <div class="hero-copy">
 <h1 class="d hero-title"><span>Think.</span><span>Code.</span><span class="hero-purple">Understand.<img class="hero-smile" src="/brand/brand-devices/smile-arc.svg" alt="" aria-hidden="true"></span></h1>
 <p class="hero-description">An AI mentor that watches you write real code, asks the question that unlocks the bug, and keeps the solution in your hands.</p>
@@ -318,7 +318,7 @@ a{text-decoration:none;color:inherit}
 </div>
 </section>
 
-<footer class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+</main><footer class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
 <div style="max-width:320px"><img src="{{t.wordmark}}" alt="Hiphoo" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;font-size:15px;color:{{t.muted}}">An AI coding mentor that teaches you to find the answer yourself.</p></div>
 <div style="display:flex;gap:64px;flex-wrap:wrap;font-size:15px">
 <div style="display:flex;flex-direction:column;gap:10px"><b>Learn</b><a class="link" href="#method">Method</a><a class="link" href="#languages">Languages</a><a class="link" href="#hippo">Hippo</a></div>
@@ -369,78 +369,6 @@ class Component extends DCLogic {
     return { t, steps, langs, measures };
   }
 }
-</script>
-<script>
-(() => {
-  const selector = 'h1, section h2, section h3';
-  const init = () => {
-    if (!window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    document.querySelectorAll(selector).forEach(heading => {
-      if (heading.dataset.revealReady) return;
-      const text = heading.textContent.trim();
-      if (!text) return;
-      heading.dataset.revealReady = 'true';
-      heading.setAttribute('aria-label', text);
-      heading.setAttribute('aria-hidden', 'true');
-      heading.innerHTML = text.split(/(\s+)/).map(word => word.trim()
-        ? `<span class="scroll-reveal-word"><span class="scroll-reveal-piece">${word}</span></span>` : word).join('');
-      const pieces = heading.querySelectorAll('.scroll-reveal-piece');
-      gsap.fromTo(pieces, {opacity: 0.1, filter: 'blur(4px)'}, {
-        opacity: 1, filter: 'blur(0px)', stagger: 0.05, ease: 'none',
-        scrollTrigger: {trigger: heading, start: 'top 82%', end: 'bottom 35%', scrub: 0.4}
-      });
-    });
-    ScrollTrigger.refresh();
-  };
-  const waitForRender = () => {
-    if (!window.gsap || !window.ScrollTrigger) return setTimeout(waitForRender, 100);
-    const root = document.querySelector('x-dc');
-    if (!root || !root.querySelector(selector)) return requestAnimationFrame(waitForRender);
-    init();
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', waitForRender);
-  else waitForRender();
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script>
-(() => {
-  const selector = 'h1, section h2, section h3';
-  const prepare = heading => {
-    if (heading.dataset.revealReady || !window.gsap || !window.ScrollTrigger) return;
-    const text = heading.textContent.trim();
-    if (!text) return;
-    heading.dataset.revealReady = 'true';
-    heading.setAttribute('aria-label', text);
-    heading.setAttribute('aria-hidden', 'true');
-    heading.innerHTML = text.split(/(\s+)/).map(part => part.trim()
-      ? `<span class="scroll-reveal-word"><span class="scroll-reveal-piece">${part}</span></span>` : part).join('');
-    gsap.fromTo(heading.querySelectorAll('.scroll-reveal-piece'),
-      { opacity: 0.1, filter: 'blur(4px)' },
-      { opacity: 1, filter: 'blur(0px)', stagger: 0.05, ease: 'none',
-        scrollTrigger: { trigger: heading, start: 'top 90%', end: 'bottom 30%', scrub: 0.5 } }
-    );
-  };
-  const scan = root => {
-    if (root.nodeType !== 1) return;
-    if (root.matches(selector)) prepare(root);
-    root.querySelectorAll(selector).forEach(prepare);
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  };
-  const start = () => {
-    if (!window.gsap || !window.ScrollTrigger) return setTimeout(start, 100);
-    gsap.registerPlugin(ScrollTrigger);
-    const root = document.querySelector('x-dc');
-    if (!root) return setTimeout(start, 100);
-    scan(root);
-    new MutationObserver(records => records.forEach(record =>
-      record.addedNodes.forEach(scan)
-    )).observe(root, { childList: true, subtree: true });
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-})();
 </script>
 </body>
 </html>
