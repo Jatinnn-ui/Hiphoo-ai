@@ -5,7 +5,7 @@
 <title>Hiphoo | Think. Code. Understand.</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/brand/favicons/favicon.svg" type="image/svg+xml">
-<link rel="manifest" href="/brand/favicons/site.webmanifest">
+<link rel="preload" as="image" href="/brand/mascot/hippo-stairs.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="/brand/fonts/nunito-900.woff2"><link rel="manifest" href="/brand/favicons/site.webmanifest">
 <link rel="stylesheet" href="/brand/fonts/fonts.css">
 <link rel="stylesheet" href="/design/controls.css">
 <script src="/design/controls.js"></script>
@@ -209,11 +209,11 @@ a{text-decoration:none;color:inherit}
 <h1 class="d hero-title"><span>Think.</span><span>Code.</span><span class="hero-purple">Understand.<img class="hero-smile" src="/brand/brand-devices/smile-arc.svg" alt="" aria-hidden="true"></span></h1>
 <p class="hero-description">An AI mentor that watches you write real code, asks the question that unlocks the bug, and keeps the solution in your hands.</p>
 <div class="hero-actions"><a id="start" class="btn" href="/ide.html" style="background:{{t.brand}};color:{{t.onBrand}}">Start with Python</a><a class="btn hero-secondary" href="#method">How Hippo teaches</a></div>
-<p class="m hero-languages">Java · JavaScript · Python · C · C++<br>English · Hindi · Hinglish</p>
+<div data-island="HeroBadges"></div>
 </div>
 <div class="hero-stage" aria-label="Hippo pointing toward a Python indentation bug and a mentor hint">
-<img class="hero-mascot" src="/brand/mascot/hippo-stairs.png" width="1142" height="1171" alt="Hippo wearing a headset and climbing purple coding steps" fetchpriority="high">
-<div class="hero-cards"><div class="hero-editor" aria-label="Python code example with an indentation bug">
+<img class="hero-mascot" src="/brand/mascot/hippo-stairs.webp" width="1142" height="1171" alt="Hippo wearing a headset and climbing purple coding steps" fetchpriority="high">
+<div data-island="HeroSteps"></div><div class="hero-cards"><div class="hero-editor" aria-label="Python code example with an indentation bug">
 <div class="hero-editor-head"><span class="m" style="font-size:13px;font-weight:500">sum_list.py</span><span class="hero-run">Run</span></div>
 <div class="hero-code m">
 <div><span class="k">def</span> <span class="f">total</span>(numbers):</div>
