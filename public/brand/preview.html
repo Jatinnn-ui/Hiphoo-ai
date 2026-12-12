@@ -20,7 +20,7 @@ p{color:var(--text-muted);max-width:64ch;margin:0 0 16px}
 .cell img{width:100%;height:auto;display:block;margin-bottom:6px}
 .sw{display:flex;flex-wrap:wrap;gap:12px}.sw i{width:88px;height:56px;border-radius:var(--r-control);border:1px solid var(--line);display:block}
 .sw div{font:500 11px var(--font-mono);color:var(--text-muted)}
-.logo{display:flex;align-items:center;gap:24px}.logo img{height:56px}
+.logo{display:flex;align-items:center;gap:24px}img.og{height:auto}.logo img{width:auto;height:56px}
 img.og{width:100%;border-radius:var(--r-panel);border:1px solid var(--line)}
 .btn{font:700 15px var(--font-body);background:var(--brand);color:var(--on-brand);border:0;border-radius:var(--r-control);padding:10px 18px}
 @media(prefers-reduced-motion:no-preference){.cell img{transition:transform .15s}.cell img:hover{transform:translateY(-2px)}}
@@ -30,7 +30,7 @@ img.og{width:100%;border-radius:var(--r-panel);border:1px solid var(--line)}
 
 <h2>Colour</h2><div class="panel"><div class="sw" id="sw"></div><p style="margin:16px 0 0"><button class="btn">Primary action</button></p></div>
 
-<h2>Logo</h2><div class="panel logo"><img data-src="logo/wordmark.svg" data-dark="logo/wordmark-white.svg" alt="Hiphoo wordmark"><img src="logo/emblem-transparent.png" alt="Hiphoo emblem"></div>
+<h2>Logo</h2><div class="panel logo"><img width="130" height="38" decoding="async" data-src="logo/wordmark.svg" data-dark="logo/wordmark-white.svg" alt="Hiphoo wordmark"><img width="256" height="256" decoding="async" loading="lazy" src="logo/emblem-transparent.webp" alt="Hiphoo emblem"></div>
 
 <h2>Mascot: Hippo (15 poses)</h2><div class="panel"><div class="grid g6" id="mascot"></div></div>
 
@@ -40,7 +40,7 @@ img.og{width:100%;border-radius:var(--r-panel);border:1px solid var(--line)}
 
 <h2>Empty-state art</h2><p>Art only, no baked text. Add the heading and button in the UI.</p><div class="panel"><div class="grid g3" id="es"></div></div>
 
-<h2>Social image</h2><div class="panel"><img class="og" data-src="social/og-light.png" data-dark="social/og-dark.png" alt="Open graph image"></div>
+<h2>Social image</h2><div class="panel"><img width="1200" height="630" decoding="async" loading="lazy" class="og" data-src="social/og-light.png" data-dark="social/og-dark.png" alt="Open graph image"></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -48,19 +48,19 @@ const hex={'amethyst-950':1,'amethyst-900':1,'amethyst-800':1,'amethyst-700':1,'
 const cs=getComputedStyle(document.documentElement);
 $('sw').innerHTML=Object.keys(hex).map(k=>`<div><i style="background:var(--${k})"></i>${k}<br>${cs.getPropertyValue('--'+k).trim()}</div>`).join('');
 const poses=['hero','neutral','thinking','happy','listening','explaining','avatar','thumbsup','oops','debug','wave','trophy','laptop','sleeping','clipboard'];
-$('mascot').innerHTML=poses.map(p=>`<div class="cell"><img loading="lazy" src="mascot/256/hippo-${p}.png" alt="">${p}</div>`).join('');
+$('mascot').innerHTML=poses.map(p=>`<div class="cell"><img width="256" height="256" decoding="async" loading="lazy" src="mascot/256/hippo-${p}.webp" srcset="mascot/256/hippo-${p}.webp 256w, mascot/512/hippo-${p}.webp 512w, mascot/hippo-${p}.webp 1254w" sizes="160px" alt="">${p}</div>`).join('');
 const langs=['java','javascript','python','c','cpp'];
-$('lang').innerHTML=langs.map(l=>`<div class="cell"><img data-lang="${l}" alt="">${l}</div>`).join('');
+$('lang').innerHTML=langs.map(l=>`<div class="cell"><img width="256" height="256" decoding="async" loading="lazy" data-lang="${l}" alt="">${l}</div>`).join('');
 const ach=['first-run','streak-7','streak-30','bug-squasher','hint-free','problems-100','project-complete','interview-ready','voice-learner','revision-master','polyglot','top-solver'];
-$('ach').innerHTML=ach.map(a=>`<div class="cell"><img data-ach="${a}-unlocked" alt="">${a}</div>`).join('')+ach.map(a=>`<div class="cell"><img data-ach="${a}-locked" alt=""></div>`).join('');
+$('ach').innerHTML=ach.map(a=>`<div class="cell"><img width="256" height="256" decoding="async" loading="lazy" data-ach="${a}-unlocked" alt="">${a}</div>`).join('')+ach.map(a=>`<div class="cell"><img width="256" height="256" decoding="async" loading="lazy" data-ach="${a}-locked" alt=""></div>`).join('');
 const es=['no-activity','error-404','no-results','no-interviews','start-project','no-achievements'];
-$('es').innerHTML=es.map(e=>`<div class="cell"><img data-es="${e}" alt="">${e}</div>`).join('');
+$('es').innerHTML=es.map(e=>`<div class="cell"><img width="256" height="256" decoding="async" loading="lazy" data-es="${e}" alt="">${e}</div>`).join('');
 function mode(){const t=document.documentElement.dataset.theme;return t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function paint(){const m=mode();
  document.querySelectorAll('[data-src]').forEach(i=>i.src=m==='dark'?i.dataset.dark:i.dataset.src);
  document.querySelectorAll('[data-lang]').forEach(i=>i.src=`badges/languages/${i.dataset.lang}-${m}.svg`);
  document.querySelectorAll('[data-ach]').forEach(i=>i.src=`badges/achievements/${i.dataset.ach}-${m}.svg`);
- document.querySelectorAll('[data-es]').forEach(i=>i.src=`empty-states/${i.dataset.es}-${m}.png`);
+ document.querySelectorAll('[data-es]').forEach(i=>i.src=`empty-states/${i.dataset.es}-${m}.webp`);
  document.querySelectorAll('#sw i').forEach(()=>{});}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));

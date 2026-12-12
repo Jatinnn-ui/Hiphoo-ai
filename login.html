@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Log in to Hiphoo and continue learning with Hippo."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Log in | Hiphoo</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('hiphoo-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light')
+      } catch {
+        document.documentElement.dataset.theme = matchMedia(
+          '(prefers-color-scheme: dark)',
+        ).matches
+          ? 'dark'
+          : 'light'
+      }
+    </script>
+    <link rel="icon" href="/brand/favicons/favicon.svg" />
+    <link
+      rel="preload"
+      href="/brand/mascot/scenes/hippo-door.webp"
+      as="image"
+      media="(min-width:1024px)"
+    />
+    <link
+      rel="preload"
+      href="/brand/fonts/figtree-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/brand/fonts/fonts.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/login/main.tsx"></script>
+  </body>
+</html>

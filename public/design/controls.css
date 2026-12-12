@@ -2,4 +2,6 @@
 .theme-switch:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .theme-switch:focus-visible{outline:3px solid #A56DE2;outline-offset:3px}
 .theme-switch svg{width:19px;height:19px;display:block;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-html[data-theme="dark"] .theme-moon,html[data-theme="light"] .theme-sun{display:none}
+html[data-theme="dark"] .theme-moon,html:not([data-theme="dark"]) .theme-sun{display:none}
+
+html[data-theme="dark"] g.theme-sun{display:inline}

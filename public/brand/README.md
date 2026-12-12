@@ -10,11 +10,11 @@ Folders: `logo/` (vector wordmark in 3 colourways, transparent emblem and stacke
 Tailwind: `presets: [require('./tokens/tailwind.preset.js')]` (it extends your theme).
 
 ## Mascot v2 (15 poses)
-hero, neutral, thinking, happy, listening, explaining, avatar, thumbsup, oops, debug, wave, trophy, laptop, sleeping, clipboard. Files: `mascot/hippo-<pose>.png` (1254px), `mascot/512/`, `mascot/256/`.
+hero, neutral, thinking, happy, listening, explaining, avatar, thumbsup, oops, debug, wave, trophy, laptop, sleeping, clipboard. Files: `mascot/hippo-<pose>.webp` (1254px), `mascot/512/`, `mascot/256/`.
 
 ## Added in v2.1
-- `badges/languages/`: Java, JavaScript, Python, C, C++ letter badges (neutral, not official logos), SVG + 256px PNG, light and dark.
-- `badges/achievements/`: 12 achievement badges, unlocked and locked, light and dark, SVG + 256px PNG.
+- `badges/languages/`: Java, JavaScript, Python, C, C++ letter badges (neutral, not official logos), SVG + 256px WebP, light and dark.
+- `badges/achievements/`: 12 achievement badges, unlocked and locked, light and dark, SVG + 256px WebP.
 - `social/og-light.png`, `social/og-dark.png`: 1200x630. The original `og-image.png` is kept.
 - `empty-states/`: 6 transparent illustrations (no baked text), light and dark.
 - `preview.html`: open in a browser to see every asset in System / Light / Dark.

@@ -266,6 +266,9 @@ export function DeepSpaceLuxuryCanvas({
     let width = Math.max(1, container.clientWidth || window.innerWidth);
     let height = Math.max(1, container.clientHeight || window.innerHeight);
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let renderedWidth = 0;
+    let renderedHeight = 0;
+    let renderedDpr = 0;
 
     const sparkSprite = createSparkSprite(palette, false);
     const diamondSparkSprite = createSparkSprite(palette, true);
@@ -301,7 +304,12 @@ export function DeepSpaceLuxuryCanvas({
     const syncCanvasSize = () => {
       const nextWidth = Math.max(1, container.clientWidth || window.innerWidth);
       const nextHeight = Math.max(1, container.clientHeight || window.innerHeight);
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (nextWidth === renderedWidth && nextHeight === renderedHeight && nextDpr === renderedDpr) return;
+      dpr = nextDpr;
+      renderedWidth = nextWidth;
+      renderedHeight = nextHeight;
+      renderedDpr = nextDpr;
 
       const prevWidth = width;
       const prevHeight = height;
@@ -337,8 +345,14 @@ export function DeepSpaceLuxuryCanvas({
     window.addEventListener('resize', syncCanvasSize);
 
     let animationFrameId = 0;
+    let intersectsViewport = true;
     const startTime = performance.now();
     let lastTime = startTime;
+
+    const segments = 10;
+    const makeEdge = () => Array.from({ length: segments + 1 }, () => ({ x: 0, y: 0 }));
+    const leftEdge = makeEdge();
+    const rightEdge = makeEdge();
 
     const renderFrame = (now: number) => {
       const dtMs = Math.min(50, Math.max(0, now - lastTime));
@@ -365,21 +379,18 @@ export function DeepSpaceLuxuryCanvas({
           height,
           timeSec,
           undefined,
-          10,
+          segments,
         );
         const halfBaseWidth = ribbon.widthRatio * width * 0.5;
 
-        const leftEdge: Array<{ x: number; y: number }> = centerPoints.map((pt) => ({
-          x: pt.x - halfBaseWidth * pt.widthScale,
-          y: pt.y,
-        }));
-        const rightEdge: Array<{ x: number; y: number }> = [];
-        for (let i = centerPoints.length - 1; i >= 0; i--) {
-          const pt = centerPoints[i];
-          rightEdge.push({
-            x: pt.x + halfBaseWidth * pt.widthScale,
-            y: pt.y,
-          });
+        for (let i = 0; i < centerPoints.length; i++) {
+          const point = centerPoints[i];
+          const offset = halfBaseWidth * point.widthScale;
+          leftEdge[i].x = point.x - offset;
+          leftEdge[i].y = point.y;
+          const right = rightEdge[segments - i];
+          right.x = point.x + offset;
+          right.y = point.y;
         }
 
         ctx.beginPath();
@@ -426,10 +437,28 @@ export function DeepSpaceLuxuryCanvas({
       animationFrameId = window.requestAnimationFrame(renderFrame);
     };
 
-    animationFrameId = window.requestAnimationFrame(renderFrame);
+    const syncPlayback = () => {
+      if (document.hidden || !intersectsViewport) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      } else if (!animationFrameId) {
+        lastTime = performance.now();
+        renderFrame(lastTime);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      intersectsViewport = entry.isIntersecting;
+      syncPlayback();
+    });
+    visibilityObserver.observe(container);
+    document.addEventListener('visibilitychange', syncPlayback);
+    syncPlayback();
 
     return () => {
       window.cancelAnimationFrame(animationFrameId);
+      visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncPlayback);
       resizeObserver.disconnect();
       window.removeEventListener('resize', syncCanvasSize);
     };

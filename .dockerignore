@@ -1,0 +1,12 @@
+.git
+node_modules
+dist
+output
+.venv
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.db
+**/__pycache__
+**/.pytest_cache

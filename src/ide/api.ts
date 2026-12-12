@@ -3,7 +3,7 @@ export type RunResult = { exit_code: number | null; stdout: string; stderr: stri
 export type Context = { language: Language; file_name: string; code: string; selected_code: string; cursor_line: number; latest_output: string; lesson_goal: string }
 import { accessToken } from './auth'
 
-const base = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const base = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://127.0.0.1:8000')
 
 async function headers(): Promise<Record<string, string>> {
   const token = await accessToken()

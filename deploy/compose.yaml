@@ -1,0 +1,47 @@
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?Set the public Supabase URL}
+        VITE_SUPABASE_ANON_KEY: ${VITE_SUPABASE_ANON_KEY:?Set the public anonymous key}
+        VITE_API_URL: /api
+        VITE_VITALS_PATH: ${VITE_VITALS_PATH:-}
+    environment:
+      HIPHOO_HOST: ${HIPHOO_HOST:?Set the public hostname}
+      HIPHOO_API_UPSTREAM: api:8000
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+  api:
+    build: ../backend
+    env_file:
+      - ${HIPHOO_API_ENV_FILE:?Set path to a protected API environment file}
+    environment:
+      HIPHOO_LOCAL_DEV_AUTH: "false"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:

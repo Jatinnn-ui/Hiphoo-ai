@@ -1,8 +1,15 @@
 from fastapi import HTTPException, Request
 import jwt
 from jwt import PyJWKClient
+from functools import lru_cache
 
 from .config import settings
+
+
+@lru_cache(maxsize=4)
+def signing_keys(url: str) -> PyJWKClient:
+    # Retain PyJWT's expiring JWKS cache across authenticated API requests.
+    return PyJWKClient(url)
 
 
 def current_user(request: Request) -> str:
@@ -18,7 +25,7 @@ def current_user(request: Request) -> str:
         raise HTTPException(status_code=401, detail="Missing access token")
     token = authorization.removeprefix("Bearer ")
     try:
-        key = PyJWKClient(settings.supabase_jwks_url).get_signing_key_from_jwt(token)
+        key = signing_keys(settings.supabase_jwks_url).get_signing_key_from_jwt(token)
         payload = jwt.decode(token, key.key, algorithms=["RS256", "ES256"], audience="authenticated", issuer=settings.supabase_issuer)
         return str(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError) as error:
