@@ -1,9 +1,10 @@
+import { imageOutput } from './scripts/image-output.mjs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'node:path'
 
 export default defineConfig({
-  plugins: [react(), { name: 'landing-entry', configureServer(server) {
+  plugins: [imageOutput(),react(), { name: 'landing-entry', configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       if (req.url === '/landing-upgrade.js') req.url = '/src/landing/index.tsx'
       next()

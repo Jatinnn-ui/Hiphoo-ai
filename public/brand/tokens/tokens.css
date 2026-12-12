@@ -33,7 +33,7 @@
   /* light theme (default): marketing site, dashboards */
   --bg:var(--mist-50); --surface:var(--mist-0); --surface-2:var(--mist-100); --line:var(--mist-200);
   --text:var(--ink-900); --text-muted:var(--ink-500); --brand:var(--amethyst-700); --brand-hover:var(--amethyst-800); --accent:var(--periwinkle-500); --on-brand:#fff;
-  --grain:url('../textures/grain.png');
+  --grain:url('../textures/grain.webp');
 }
 /* dark theme: voice sessions, mock interview room, hero stages */
 [data-theme='dark']{

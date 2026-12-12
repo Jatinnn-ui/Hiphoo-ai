@@ -5,7 +5,7 @@
 <title>Hiphoo | Think. Code. Understand.</title><meta name="description" content="Practice coding with Hippo, an AI mentor who guides you through bugs with questions and progressive hints."><meta property="og:title" content="Hiphoo | Think. Code. Understand."><meta property="og:image" content="/brand/social/og-light.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="/brand/social/og-light.png"><meta name="theme-color" content="#160A27">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/brand/favicons/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/brand/mascot/hippo-stairs.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="/brand/fonts/nunito-900.woff2"><link rel="manifest" href="/brand/favicons/site.webmanifest">
+<link rel="preload" as="image" imagesizes="(max-width: 580px) 90vw, (max-width: 860px) 79vw, 650px" imagesrcset="/brand/mascot/256/hippo-stairs.webp 256w, /brand/mascot/512/hippo-stairs.webp 512w, /brand/mascot/hippo-stairs.webp 1142w" href="/brand/mascot/hippo-stairs.webp"><link rel="preload" as="font" type="font/woff2" crossorigin href="/brand/fonts/nunito-900.woff2"><link rel="manifest" href="/brand/favicons/site.webmanifest">
 <link rel="stylesheet" href="/brand/fonts/fonts.css">
 <link rel="stylesheet" href="/design/controls.css">
 <script src="/design/controls.js"></script>
@@ -193,7 +193,7 @@ a{text-decoration:none;color:inherit}
 <div id="landing-space" aria-hidden="true"></div>
 
 <header class="wrap site-nav" style="height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px">
-<a href="#top" aria-label="Hiphoo home"><img src="{{t.wordmark}}" alt="Hiphoo" style="height:32px;width:auto;display:block"></a>
+<a href="#top" aria-label="Hiphoo home"><img width="130" height="38" decoding="async" src="{{t.wordmark}}" alt="Hiphoo" style="height:32px;width:auto;display:block"></a>
 <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false">Menu</button><nav id="main-nav" aria-label="Main" style="display:flex;gap:32px;font-size:15px;font-weight:500;flex-wrap:wrap">
 <a class="link" href="#method">Method</a><a class="link" href="#hippo">Hippo</a><a class="link" href="#languages">Languages</a><a class="link" href="#proof">Proof of learning</a>
 </nav>
@@ -206,13 +206,13 @@ a{text-decoration:none;color:inherit}
 
 <main><section id="top" class="wrap hero">
 <div class="hero-copy">
-<h1 class="d hero-title"><span>Think.</span><span>Code.</span><span class="hero-purple">Understand.<img class="hero-smile" src="/brand/brand-devices/smile-arc.svg" alt="" aria-hidden="true"></span></h1>
+<h1 class="d hero-title"><span>Think.</span><span>Code.</span><span class="hero-purple">Understand.<img width="85" height="46" decoding="async" class="hero-smile" src="/brand/brand-devices/smile-arc.svg" alt="" aria-hidden="true"></span></h1>
 <p class="hero-description">An AI mentor that watches you write real code, asks the question that unlocks the bug, and keeps the solution in your hands.</p>
 <div class="hero-actions"><a id="start" class="btn" href="/ide.html" style="background:{{t.brand}};color:{{t.onBrand}}">Start with Python</a><a class="btn hero-secondary" href="#method">How Hippo teaches</a></div>
 <div data-island="HeroBadges"></div>
 </div>
 <div class="hero-stage" aria-label="Hippo pointing toward a Python indentation bug and a mentor hint">
-<img class="hero-mascot" src="/brand/mascot/hippo-stairs.webp" width="1142" height="1171" alt="Hippo wearing a headset and climbing purple coding steps" fetchpriority="high">
+<img decoding="async" class="hero-mascot" sizes="(max-width: 580px) 90vw, (max-width: 860px) 79vw, 650px" srcset="/brand/mascot/256/hippo-stairs.webp 256w, /brand/mascot/512/hippo-stairs.webp 512w, /brand/mascot/hippo-stairs.webp 1142w" src="/brand/mascot/hippo-stairs.webp" width="1142" height="1171" alt="Hippo wearing a headset and climbing purple coding steps" fetchpriority="high">
 <div data-island="HeroSteps"></div><div class="hero-cards"><div class="hero-editor" aria-label="Python code example with an indentation bug">
 <div class="hero-editor-head"><span class="m" style="font-size:13px;font-weight:500">sum_list.py</span><span class="hero-run">Run</span></div>
 <div class="hero-code m">
@@ -227,7 +227,7 @@ a{text-decoration:none;color:inherit}
 <div class="hero-output m">72 &nbsp;&nbsp;Expected 247</div>
 </div>
 <div class="hero-hint">
-<div class="hero-hint-head"><img src="/brand/mascot/256/hippo-avatar.png" alt=""><span class="d hero-hint-name">Hippo</span><span class="hero-hint-count">Hint 1 of 3</span></div>
+<div class="hero-hint-head"><img width="44" height="44" decoding="async" srcset="/brand/mascot/256/hippo-avatar.webp 256w, /brand/mascot/512/hippo-avatar.webp 512w, /brand/mascot/hippo-avatar.webp 1254w" sizes="44px" src="/brand/mascot/256/hippo-avatar.webp" alt=""><span class="d hero-hint-name">Hippo</span><span class="hero-hint-count">Hint 1 of 3</span></div>
 <p>Your loop printed 72, but the list adds up to 247. The first time Python reaches <span class="m" style="font-size:13px">return</span>, what happens to the loop?</p>
 </div>
 </div>
@@ -261,13 +261,13 @@ a{text-decoration:none;color:inherit}
 <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
 <a class="btn" href="/ide.html" style="background:{{t.ctaBtn}};color:{{t.ctaBtnText}}">Start with Python</a>
 <span style="font-size:15px;opacity:0.85">Free to begin. No card needed.</span>
-</div><img loading="lazy" class="cta-wave" alt="" width="180" height="180" src="/brand/mascot/256/hippo-wave.webp">
+</div><img decoding="async" srcset="/brand/mascot/256/hippo-wave.webp 256w, /brand/mascot/512/hippo-wave.webp 512w, /brand/mascot/hippo-wave.webp 1254w" sizes="(max-width: 600px) 90vw, 512px" loading="lazy" class="cta-wave" alt="" width="180" height="180" src="/brand/mascot/256/hippo-wave.webp">
 </div>
 </section>
 
 </main><footer class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
-<div style="max-width:320px"><img src="{{t.wordmark}}" alt="Hiphoo" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;font-size:15px;color:{{t.muted}}">An AI coding mentor that teaches you to find the answer yourself.</p></div>
-<nav aria-label="Footer" class="foot-links"><a href="#top">Home</a><a href="#why">Why Hiphoo</a><a href="#method">Method</a><a href="#hints">Hint ladder</a><a href="#modes">Teaching modes</a><a href="#toolkit">Toolkit</a><a href="#hippo">Voice</a><a href="#achievements">Achievements</a><a href="#languages">Languages</a><a href="#proof">Proof of learning</a><a href="#audience">Built for</a><a href="#faq">FAQ</a></nav><div class="foot-base"><img alt="" src="/brand/logo/emblem-transparent.png" width="36" height="36"><img alt="" src="/brand/brand-devices/smile-arc.svg" width="64" height="18"><small>© 2026 Hiphoo</small><button class="foot-toggle" data-theme-toggle>Switch theme</button></div>
+<div style="max-width:320px"><img width="130" height="38" decoding="async" loading="lazy" src="{{t.wordmark}}" alt="Hiphoo" style="height:30px;width:auto;display:block"><p style="margin:16px 0 0;font-size:15px;color:{{t.muted}}">An AI coding mentor that teaches you to find the answer yourself.</p></div>
+<nav aria-label="Footer" class="foot-links"><a href="#top">Home</a><a href="#why">Why Hiphoo</a><a href="#method">Method</a><a href="#hints">Hint ladder</a><a href="#modes">Teaching modes</a><a href="#toolkit">Toolkit</a><a href="#hippo">Voice</a><a href="#achievements">Achievements</a><a href="#languages">Languages</a><a href="#proof">Proof of learning</a><a href="#audience">Built for</a><a href="#faq">FAQ</a></nav><div class="foot-base"><img decoding="async" alt="" src="/brand/logo/emblem-transparent.webp" width="36" height="36"><img decoding="async" alt="" src="/brand/brand-devices/smile-arc.svg" width="64" height="18"><small>© 2026 Hiphoo</small><button class="foot-toggle" data-theme-toggle>Switch theme</button></div>
 </footer>
 
 </div>
