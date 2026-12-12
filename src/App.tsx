@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Editor from '@monaco-editor/react'
 import { DeepSpaceLuxuryCanvas } from './components/DeepSpaceLuxuryCanvas'
-import { ArrowRight, Check, ChevronLeft, CircleHelp, Code2, Menu, Mic, Moon, Play, Send, Square, Sun, Volume2, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, CircleHelp, Code2, Menu, Mic, Moon, Play, Send, Sun, Volume2, X } from 'lucide-react'
 
 type Theme = 'light' | 'dark'
 type Page = 'landing' | 'ide'
@@ -66,7 +66,7 @@ function Ide({ theme, setTheme, goHome }: { theme: Theme; setTheme: (t: Theme) =
   const [listening, setListening] = useState(false)
   const [mobilePanel, setMobilePanel] = useState<'lesson' | 'code' | 'hippo'>('code')
   const [voiceError, setVoiceError] = useState('')
-  const correct = !/^\s+return answer/m.test(code.split('\n').find((line) => line.includes('return answer')) || '') || /^    return answer/m.test(code)
+  const correct = !/^\s+return answer/m.test(code.split('\n').find((line) => line.includes('return answer')) || '') || /^ {4}return answer/m.test(code)
   function reply(question: string) {
     if (!question.trim()) return
     const response = /solution|answer|full/i.test(question) ? 'Move return answer outside the for loop, so the loop can add every number first. Try changing the indentation yourself.' : /error|wrong|72|test|debug/i.test(question) ? 'The first number is 72. Your function returns while it is still inside the loop. What would happen if return ran only after the loop finished?' : 'Let’s look at your current code. What value does answer hold after each trip through the loop? Try predicting it before you run again.'
@@ -92,3 +92,4 @@ function Ide({ theme, setTheme, goHome }: { theme: Theme; setTheme: (t: Theme) =
 type SpeechRecognitionLike = { lang: string; onresult: (event: { results: { [index: number]: { [index: number]: { transcript: string } } } }) => void; onerror: () => void; onend: () => void; start: () => void }
 
 export default App
+

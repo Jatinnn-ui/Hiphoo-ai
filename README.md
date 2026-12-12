@@ -44,6 +44,16 @@ The runner requires a Linux Docker host with gVisor `runsc`, pre-pulled language
 
 Frontend: `VITE_API_URL`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
 
+Production builds serve the landing page directly at `/`. The design URL remains available.
+The IDE uses `/api` on the same origin when `VITE_API_URL` is unset. Configure the
+deployment reverse proxy so `/api/v1/*` reaches the backend's `/v1/*` endpoints, or
+set `VITE_API_URL` to a public HTTPS API origin before building. Builds reject an
+explicit loopback API URL. Set the Supabase variables to enable production sign-in.
+Serve hashed `/assets/*` files with long-lived immutable caching, serve HTML with
+revalidation, enable Brotli or Gzip, and configure CSP, HSTS, MIME sniffing
+protection, and frame restrictions at the hosting layer. Verify those headers on
+the deployed origin.
+
 API: `HIPHOO_GEMINI_API_KEY`, `HIPHOO_GEMINI_TEXT_MODEL`, `HIPHOO_SUPABASE_JWKS_URL`, `HIPHOO_SUPABASE_ISSUER`, `HIPHOO_DATABASE_URL`, `HIPHOO_ALLOWED_ORIGINS`, `HIPHOO_RUNNER_URL`, `HIPHOO_RUNNER_SECRET`. Production should use Postgres, Supabase JWT validation, HTTPS, and a private runner URL. The API accepts a normal `postgresql://` connection URL with psycopg 3.
 
 ## Verification

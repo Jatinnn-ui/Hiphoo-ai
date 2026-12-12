@@ -1,0 +1,17 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY tsconfig.json vite.config.ts index.html ide.html login.html ./
+COPY scripts ./scripts
+COPY src ./src
+COPY public ./public
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+ARG VITE_VITALS_PATH
+ARG VITE_API_URL
+RUN npm run build
+
+FROM caddy:2.11.9-alpine
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/dist /srv/hiphoo/dist
